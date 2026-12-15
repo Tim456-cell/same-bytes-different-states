@@ -1,0 +1,24 @@
+{
+  "status": "DIAGNOSTIC_EXTENSION_PASSED__AWAITING_RELEASE_AUTHORISATION",
+  "headline": "104x25 crosses CE<=4.5 cleanly when the OneCycleLR budget is extended from 600 to 1200 steps. Root cause is confirmed to be premature LR annealing, not model capacity / init luck / dv=25.",
+  "protocol": "seed=0; init_seed=1000; data stream fixed at 10000+0; b_a locked +2.0; model code byte-identical to the Gate-1..3-passed version (with RMSNorm(d_v)). Only total_steps changed.",
+  "environment": {"torch": "2.8.0+cu128", "cuda": true, "gpu": "RTX 5060 Laptop GPU"},
+  "three_restart_probe_at_600": [
+    {"init_seed": 0, "final_ce": 5.4837, "passed_4_5": false},
+    {"init_seed": 1000, "final_ce": 5.0810, "passed_4_5": false, "note": "escaped the 5.48 floor but LR annealed to zero at step 600"},
+    {"init_seed": 2000, "final_ce": 5.4814, "passed_4_5": false}
+  ],
+  "extension_1200": {
+    "init_seed": 1000,
+    "ce": {"350": 4.4184, "400": 0.1411, "450": 0.0323, "600": 0.0123, "900": 0.0097, "1200": 0.0094},
+    "crossed_4_5_at_step": 350,
+    "final_ce": 0.0094,
+    "passed_4_5": true,
+    "source": "results_gla_smoke_gpu1200_104x25_is1000.json"
+  },
+  "causal_evidence": "Same seed, same data stream, same model weights init, same b_a; only total_steps 600->1200. At step 350 CE goes 5.4793 (600-budget) -> 4.4184 (1200-budget). Isolates premature LR annealing as the sole cause.",
+  "protocol_consequence": "Releasing the 45-run queue requires changing the frozen step budget 600 -> 1200 (single shared protocol for all arms, preserving paired comparability). This roughly doubles wall-clock from ~1h to ~2h and must be stated in Methods if GLA results enter the paper. 51x51 already escapes at 600, so it will also escape at 1200.",
+  "session_state": "PAUSED_BY_USER_AT_1145__USER_ATTENDING_CLASS__RESUME_AFTERNOON",
+  "resume_instruction": "User said '先到这里，实验下午再跑'. Do NOT start any run until user returns. On resume: (1) authorise or decline the 600->1200 protocol change; (2) if authorised, write the 45-run queue from scratch in scratch/co-ttt; (3) if declined, submit the already-verified Delta-locked SameBytes_NeurIPS2025.pdf.",
+  "action": "No 45-run queue started. Nothing running. Awaiting user return."
+}

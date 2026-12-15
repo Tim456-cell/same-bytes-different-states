@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "checks": [
+    [
+      "gate1 forward max_abs_diff < 1e-5",
+      true,
+      "1.550e-06"
+    ],
+    [
+      "gate1 state max_abs_diff < 1e-5",
+      true,
+      "1.669e-06"
+    ],
+    [
+      "gate1 grad max_abs_diff < 1e-4",
+      true,
+      "1.881e-07"
+    ],
+    [
+      "gate2 WP1 d=128 conservative param match",
+      true,
+      "target=185218 ctrl=185367 h=30 diff=+149"
+    ],
+    [
+      "gate2 WP1 d=128 state bytes 10404/10400",
+      true,
+      "10400/10404"
+    ],
+    [
+      "gate2 WP1 d=256 conservative param match",
+      true,
+      "target=532226 ctrl=532375 h=28 diff=+149"
+    ],
+    [
+      "gate2 WP1 d=256 state bytes 10404/10400",
+      true,
+      "10400/10404"
+    ],
+    [
+      "gate2 WP2 conservative param match",
+      true,
+      "hetero=212626 ds_direct_ffn=212653 h=23 diff=+27"
+    ],
+    [
+      "gate2 WP2 state bytes 20772/20808",
+      true,
+      "20772/20808"
+    ],
+    [
+      "gate2 WP2 non-memory/non-FFN counts identical",
+      true,
+      "['head_and_norms', 'emb', 'swa', 'other']"
+    ],
+    [
+      "gate2 WP2 memory delta = 6117 (6141 - readnorm 24)",
+      true,
+      "6117"
+    ],
+    [
+      "gate3 paired init bitwise equal",
+      true,
+      "21 shared tensors"
+    ]
+  ],
+  "rows": [
+    {
+      "group": "WP1_d128",
+      "d": 128,
+      "arm": "104x25",
+      "params": 185218,
+      "state_bytes": 10400,
+      "groups": {
+        "head_and_norms": 49793,
+        "emb": 32768,
+        "swa": 65536,
+        "other": 256,
+        "mem_qkv_out": 33024,
+        "mem_readnorm": 25,
+        "mem_gate": 3816
+      }
+    },
+    {
+      "group": "WP1_d128",
+      "d": 128,
+      "arm": "51x51+FFN",
+      "params": 185367,
+      "state_bytes": 10404,
+      "ffn_hidden": 30,
+      "surplus": 149,
+      "groups": {
+        "head_and_norms": 49793,
+        "emb": 32768,
+        "swa": 65536,
+        "other": 256,
+        "mem_qkv_out": 26112,
+        "mem_readnorm": 51,
+        "mem_gate": 2915,
+        "ffn_ctrl": 7936
+      }
+    },
+    {
+      "group": "WP1_d256",
+      "d": 256,
+      "arm": "104x25",
+      "params": 532226,
+      "state_bytes": 10400,
+      "groups": {
+        "head_and_norms": 132353,
+        "emb": 65536,
+        "swa": 262144,
+        "other": 256,
+        "mem_qkv_out": 66048,
+        "mem_readnorm": 25,
+        "mem_gate": 5864
+      }
+    },
+    {
+      "group": "WP1_d256",
+      "d": 256,
+      "arm": "51x51+FFN",
+      "params": 532375,
+      "state_bytes": 10404,
+      "ffn_hidden": 28,
+      "surplus": 149,
+      "groups": {
+        "head_and_norms": 132353,
+        "emb": 65536,
+        "swa": 262144,
+        "other": 256,
+        "mem_qkv_out": 52224,
+        "mem_readnorm": 51,
+        "mem_gate": 4963,
+        "ffn_ctrl": 14848
+      }
+    },
+    {
+      "group": "WP2_d128",
+      "d": 128,
+      "arm": "hetero",
+      "params": 212626,
+      "state_bytes": 20772,
+      "groups": {
+        "head_and_norms": 49793,
+        "emb": 32768,
+        "swa": 65536,
+        "other": 256,
+        "mem_qkv_out": 57600,
+        "mem_readnorm": 78,
+        "mem_gate": 6595
+      }
+    },
+    {
+      "group": "WP2_d128",
+      "d": 128,
+      "arm": "ds_direct_ffn",
+      "params": 212653,
+      "state_bytes": 20808,
+      "ffn_hidden": 23,
+      "surplus": 27,
+      "groups": {
+        "head_and_norms": 49793,
+        "emb": 32768,
+        "swa": 65536,
+        "other": 256,
+        "mem_qkv_out": 52224,
+        "mem_readnorm": 102,
+        "mem_gate": 5830,
+        "ffn_ctrl": 6144
+      }
+    }
+  ],
+  "r_g": 16,
+  "tau": 16.0,
+  "log_alpha_init": 2.0
+}

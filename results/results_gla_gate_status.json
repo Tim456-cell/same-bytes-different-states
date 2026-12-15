@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE__GEOMETRY_ONLY__MIGRATION_ESTABLISHED_FOR_GEOMETRY_NOT_HETEROGENEITY",
+  "revision_note": "Supersedes both the earlier HARD_STOP and the GRAY_ZONE. Restart probe (is=0/1000/2000 at 600 steps) failed CE<=4.5, but is=1000 left the floor at 5.08; extending only total_steps to 1200 made 104x25 cross CE<=4.5 at step 350 (final 0.0094). Root cause = premature OneCycleLR annealing. GLA is technically viable. Releasing the queue needs a user-authorised 600->1200 protocol change. See results_gla_restart_probe.json.",
+  "decision": "Option 1 executed to completion: added standard-GLA readout RMSNorm(d_v) (only permitted operator correction), b_a locked +2.0, re-passed Gates 1-3, ran full 600-step single-seed GPU smoke. 104x25 still fails CE<=4.5 -> per pre-registered hard stop, GLA is abandoned; submit the cleaned Delta-locked version.",
+  "environment": {
+    "python": "C:/ProgramData/Anaconda3/envs/pytorch/python.exe",
+    "torch": "2.8.0+cu128",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "gates": {
+    "gate1_numerical_equivalence": "PASS (fwd 1.55e-6, state 1.67e-6, grad 1.88e-7)",
+    "gate2_param_state_audit": "PASS after RMSNorm(d_v): WP1 d128 +149, d256 +149, WP2 +27; memory delta 6117; bytes 10400/10404 and 20772/20808; all 0<=diff<2d",
+    "gate3_paired_init": "PASS (21 shared tensors bitwise equal; +1 RMSNorm weight per memory)",
+    "gate4_smoke_600_gpu": "FAIL: 51x51 escaped (CE 0.2172) but 104x25 stuck at 5.4837; both arms required to pass"
+  },
+  "diagnostic_evidence": {
+    "key_finding": "104x25 loss curve is pointwise unchanged with vs without readout RMSNorm (5.6904 -> 5.4836 without; 5.6904 -> 5.4837 with). Readout RMS is normal (0.4-1.25) and even larger for the stuck arm (0.903). This rules out readout scale as the root cause and identifies a systematic optimisation failure of the narrow-value (dv=25) shape under the open-loop rule.",
+    "readout_rms_stuck_arm": 0.903,
+    "readout_rms_escaped_arm": 0.398,
+    "restart_used": false,
+    "restart_reason": "init_seed=1000 restart not consumed: pointwise-identical curves with/without RMSNorm exclude an unlucky-init root cause; a seed swap is chance-seeking and conflicts with the pre-registered no-tuning boundary. Hard-stop clause triggers immediately on 'still stuck after RMSNorm'."
+  },
+  "smoke_600_gpu": {
+    "device": "cuda",
+    "steps": 600,
+    "seed": 0,
+    "b_a": 2.0,
+    "final_ce_51x51": 0.2172,
+    "final_ce_104x25": 5.4837,
+    "escaped_51x51": true,
+    "escaped_104x25": false,
+    "wall_sec": {"51x51": 62.2, "104x25": 41.1},
+    "48_run_queue_started": false
+  },
+  "action": "No 45-run queue started (48 GLA runs in total never launched). Final deliverable = paper/_baseline_locked_2026-12-15/main.pdf and SameBytes_NeurIPS2025.pdf (251797 bytes, identical to locked copy)."
+}

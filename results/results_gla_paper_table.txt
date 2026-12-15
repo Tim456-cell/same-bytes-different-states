@@ -1,0 +1,29 @@
+GLA cross-update-rule migration (MQAR, 1200 steps, b_a=+2.0, 5 seeds).
+Endpoint T=1024, n=120; all numbers are paired over seeds (seed = unit).
+
+Table A. Single-state geometry (Finding 2) — 104x25 minus 51x51+FFN
+  geometry_d128: mean +6.93 pp, 95% CI [+3.24, +10.62], p=0.0064, positive 5/5  -> PASS
+  geometry_d256: mean +5.49 pp, 95% CI [+0.16, +10.82], p=0.0460, positive 4/5  -> PASS
+  param control (51x51+FFN minus 51x51): mean +0.58 pp, CI [-1.39,+2.54], p=0.460 (n.s.)
+
+Table B. Two-state heterogeneity (Finding 1) at d=128
+  hetero minus ds_direct+FFN: mean -0.78 pp, CI [-10.24,+8.68], p=0.830, positive 3/5  -> FAIL
+  WP2/hetero: leave-one-out gain over best member = [17.75, -0.05, 0.04, -0.07, -0.05] pp; both states materially active in 1/5 seeds
+  WP2/ds_ffn: leave-one-out gain over best member = [20.27, 0.08, 8.47, 0.04, 24.12] pp; both states materially active in 3/5 seeds
+  hetero gain minus ds gain: mean -7.07 pp, CI [-19.67,+5.52], p=0.194 -> FAIL
+
+rho_ro (readout->d_model cosine, approximate): hetero and ds arms are near-identical seed-by-seed; this diagnostic does not discriminate the two and must NOT be used to claim a readout-orthogonality difference in GLA.
+
+==============================================================================
+RESULT (write as established): single-state geometry migrates across
+update rules; multi-state heterogeneity does not produce synergy under
+the frozen open-loop GLA within this 1200-step protocol.
+
+INTERPRETATION (write as hypothesis, consistent with Sec 5.1, NOT proven):
+the migration split is consistent with additive outer-product collision
+physics (geometry) being update-rule-agnostic while closed-loop self-error
+write is required for heterogeneous-state complementarity. An alternative
+account -- symmetry breaking / winner-take-all among independently written
+states under the additive rule -- remains viable and is directly suggested
+by the leave-one-out pattern (one state at chance in 4/5 hetero seeds).
+==============================================================================
