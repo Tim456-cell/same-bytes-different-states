@@ -40,7 +40,6 @@ Update rules are kept distinct throughout: **DeltaNet-style Delta is a closed-lo
 │   ├── _hetero_coop.py          # Delta closed-loop two-state cooperation / leave-one-out
 │   ├── _hetero_states.py        # homogeneous vs heterogeneous state construction
 │   ├── _loo_compare.py          # Delta (closed-loop) vs GLA (open-loop) leave-one-out comparison
-│   ├── _verify_paper_numbers.py # re-derive headline numbers from saved results
 │   └── _cV_empirical.py         # empirical packing constant c_V from trained weights
 └── results/                     # saved results (text/JSON only; no model checkpoints)
     ├── PLAN_GLA_prereg.md       # preregistration of the GLA experiment and gate criteria
