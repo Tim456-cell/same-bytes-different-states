@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+gla_runs/
+*.pt
+.DS_Store
